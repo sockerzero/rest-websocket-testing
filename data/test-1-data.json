@@ -1,0 +1,199 @@
+[
+  {
+    "id": "1",
+    "description": "Valid credentials -> expect 200 + token",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "token"
+  },
+  {
+    "id": "2",
+    "description": "Wrong password -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": "wrongpass"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "3",
+    "description": "Wrong username -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "notadmin",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "4",
+    "description": "Empty password -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": ""
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "5",
+    "description": "Empty username -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "6",
+    "description": "Empty payload -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {},
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "7",
+    "description": "Null values -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": null,
+      "password": null
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "8",
+    "description": "Missing username field -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "9",
+    "description": "Missing password field -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "admin"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "10",
+    "description": "Very large payload -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "very_long_username_repeated_many_times_for_testing_purposes_to_simulate_large_payload",
+      "password": "very_long_password_repeated_many_times_for_testing_purposes_to_simulate_large_payload"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason"
+  },
+  {
+    "id": "11",
+    "description": "Special chars in username -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "admin!@#",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "12",
+    "description": "Extra fields -> expect 200 + token (API ignores extra fields)",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": "password123",
+      "email": "test@example.com",
+      "role": "user"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "token"
+  },
+  {
+    "id": "13",
+    "description": "Wrong Content-Type application/xml -> expect 400",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "headers": {
+      "Content-Type": "application/xml"
+    },
+    "expectedStatus": 400
+  },
+  {
+    "id": "14",
+    "description": "Missing Content-Type header -> expect 200 + token (API accepts it)",
+    "method": "POST",
+    "payload": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "headers": {},
+    "expectedStatus": 200,
+    "expectedKey": "token"
+  },
+  {
+    "id": "15",
+    "description": "PUT method -> expect 404",
+    "method": "PUT",
+    "payload": {
+      "username": "admin",
+      "password": "password123"
+    },
+    "expectedStatus": 404
+  },
+  {
+    "id": "16",
+    "description": "SQL injection attempt -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "' OR 1=1 --",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  },
+  {
+    "id": "17",
+    "description": "XSS attempt -> expect 200 + Bad credentials",
+    "method": "POST",
+    "payload": {
+      "username": "<script>alert(1)</script>",
+      "password": "password123"
+    },
+    "expectedStatus": 200,
+    "expectedKey": "reason",
+    "expectedMessage": "Bad credentials"
+  }
+] 
